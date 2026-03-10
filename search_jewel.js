@@ -6,32 +6,29 @@ const seeds = [
 
 const league = "Standard"; 
 
-// 2. 使用泛用的 Elegant Hubris ID 建立種子碼陣列
+// 2. 使用 Elegant Hubris Caspiro 的 pseudo stat ID 建立種子碼陣列
 const filters = seeds.map(seed => ({
-    id: "explicit.stat_1087340003", 
+    id: "explicit.pseudo_timeless_jewel_caspiro",
     value: { min: seed, max: seed }
 }));
 
 // 3. 組合完整的 JSON 查詢結構
 const queryPayload = {
     query: {
+        status: {
+            option: "online"
+        },
         stats: [
             {
                 type: "count",
                 value: { min: 1 },
-                filters: filters
+                filters: filters,
+                disabled: false
             }
-        ],
-        // ★ 關鍵新增：在這裡強制過濾征服者必須為 Caspiro ★
-        filters: {
-            misc_filters: {
-                filters: {
-                    timeless_jewel_conqueror: {
-                        option: "caspiro"
-                    }
-                }
-            }
-        }
+        ]
+    },
+    sort: {
+        price: "asc"
     }
 };
 
